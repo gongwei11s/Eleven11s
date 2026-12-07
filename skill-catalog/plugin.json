@@ -1,0 +1,6 @@
+{
+  "name": "skill-catalog",
+  "displayName": "Skill 目录",
+  "version": "1.0.0",
+  "description": "展示所有全局与内置 Skill 目录（序号、名称、中文简介），支持多选并直接调用到对话框中执行任务。"
+}

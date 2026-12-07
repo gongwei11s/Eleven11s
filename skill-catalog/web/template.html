@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>skill目录</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 12px 14px 84px;
+      background: var(--color-background-primary, #ffffff);
+      color: var(--color-text-primary, #1f2328);
+      font-family: var(--font-sans, "Microsoft YaHei", system-ui, -apple-system, sans-serif);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .count-badge {
+      font-size: 12px;
+      color: var(--color-text-secondary, #656d76);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 180px;
+      min-width: 140px;
+      padding: 6px 10px;
+      border: 1px solid var(--color-border-primary, #d0d7de);
+      border-radius: 6px;
+      background: var(--color-background-secondary, #f6f8fa);
+      color: var(--color-text-primary, #1f2328);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--color-ring-primary, #0969da);
+    }
+    .filter-group {
+      display: inline-flex;
+      border: 1px solid var(--color-border-primary, #d0d7de);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .filter-btn {
+      border: 0;
+      padding: 5px 10px;
+      background: var(--color-background-secondary, #f6f8fa);
+      color: var(--color-text-secondary, #656d76);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--color-background-inverse, #1f2328);
+      color: var(--color-text-inverse, #ffffff);
+      font-weight: 500;
+    }
+    .btn {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--color-border-primary, #d0d7de);
+      background: var(--color-background-secondary, #f6f8fa);
+      color: var(--color-text-primary, #1f2328);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: #0969da;
+      border-color: #0969da;
+      color: #ffffff;
+      font-weight: 500;
+    }
+    .table-wrap {
+      border: 1px solid var(--color-border-primary, #d0d7de);
+      border-radius: 8px;
+      overflow-x: auto;
+      background: var(--color-background-primary, #ffffff);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--color-border-secondary, #eaeef2);
+      vertical-align: top;
+    }
+    th {
+      background: var(--color-background-secondary, #f6f8fa);
+      color: var(--color-text-secondary, #57606a);
+      font-weight: 600;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    tbody tr:hover {
+      background: var(--color-background-secondary, #f6f8fa);
+    }
+    tbody tr.selected {
+      background: rgba(9, 105, 218, 0.1);
+    }
+    .col-check {
+      width: 32px;
+      text-align: center;
+    }
+    .col-index {
+      width: 48px;
+      text-align: center;
+      color: var(--color-text-secondary, #656d76);
+      font-variant-numeric: tabular-nums;
+    }
+    .col-name {
+      width: 190px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .source-tag {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 400;
+      background: var(--color-background-tertiary, #eaeef2);
+      color: var(--color-text-secondary, #57606a);
+    }
+    .source-tag.user {
+      background: rgba(9, 105, 218, 0.14);
+      color: #0969da;
+    }
+    .col-summary {
+      color: var(--color-text-primary, #24292f);
+      word-break: break-word;
+    }
+    .action-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 14px;
+      background: var(--color-background-secondary, #f6f8fa);
+      border-top: 1px solid var(--color-border-primary, #d0d7de);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+    }
+    .task-input {
+      flex: 1 1 160px;
+      min-width: 120px;
+      padding: 5px 9px;
+      border: 1px solid var(--color-border-primary, #d0d7de);
+      border-radius: 6px;
+      background: var(--color-background-primary, #ffffff);
+      color: var(--color-text-primary, #1f2328);
+      font-size: 12px;
+    }
+    .status-bar {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--color-text-secondary, #656d76);
+      min-height: 18px;
+    }
+    .status-bar.ok {
+      color: var(--color-text-success, #1a7f37);
+    }
+    .status-bar.warn {
+      color: var(--color-text-warning, #9a6700);
+    }
+    .empty {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--color-text-secondary, #656d76);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title-wrap">
+      <h1>Skill 目录</h1>
+      <span id="countBadge" class="count-badge">加载中…</span>
+    </div>
+    <button id="refreshBtn" class="btn" type="button">刷新目录</button>
+  </div>
+
+  <div class="toolbar">
+    <input id="searchInput" class="search-input" type="search" placeholder="搜索 skill 名或中文简介…" />
+    <div class="filter-group" role="group" aria-label="来源筛选">
+      <button class="filter-btn active" data-filter="all" type="button">全部</button>
+      <button class="filter-btn" data-filter="custom" type="button">个人/插件</button>
+      <button class="filter-btn" data-filter="builtin" type="button">内置</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-check"><input id="selectAll" type="checkbox" title="全选当前列表" /></th>
+          <th class="col-index">序号</th>
+          <th class="col-name">skill名</th>
+          <th>中文简介（≤100字）</th>
+        </tr>
+      </thead>
+      <tbody id="skillTbody">
+        <tr><td colspan="4" class="empty">正在连接并读取 skill 列表…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="statusBar" class="status-bar"></div>
+
+  <div class="action-bar">
+    <span id="selectedBadge" style="font-size:12px;white-space:nowrap;">已选 0 个</span>
+    <input id="taskInput" class="task-input" type="text" placeholder="可选：补充本次要执行的任务内容…" />
+    <button id="attachBtn" class="btn" type="button" disabled>添加到对话框</button>
+    <button id="sendBtn" class="btn btn-primary" type="button" disabled>立即调用</button>
+    <button id="copyBtn" class="btn" type="button" disabled style="display:none;">复制调用指令</button>
+  </div>
+
+  <!--INITIAL_DATA-->
+  <!--APP_SCRIPT-->
+</body>
+</html>
